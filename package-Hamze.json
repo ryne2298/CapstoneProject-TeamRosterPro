@@ -1,0 +1,29 @@
+{
+  "name": "teamrosterpro",
+  "version": "1.0.0",
+  "description": "TO RUN:",
+  "main": "index.js",
+  "dependencies": {
+    "call-bind-apply-helpers": "^1.0.2",
+    "call-bound": "^1.0.4",
+    "forwarded": "^0.2.0",
+    "function-bind": "^1.1.2",
+    "gopd": "^1.2.0",
+    "hasown": "^2.0.2",
+    "mime-types": "^3.0.1",
+    "object-inspect": "^1.13.4",
+    "once": "^1.4.0",
+    "path-to-regexp": "^8.2.0",
+    "send": "^1.2.0",
+    "side-channel": "^1.1.0",
+    "statuses": "^2.0.2",
+    "unpipe": "^1.0.0"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

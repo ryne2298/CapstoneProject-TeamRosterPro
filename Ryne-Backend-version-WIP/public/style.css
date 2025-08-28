@@ -1,0 +1,640 @@
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #111;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(90deg, #ffffff 60%, #CC0022 100%);
+    color: #CC0022;
+    padding: 1.5em 0 1em 0;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.logo {
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #CC0022;
+    background: #fff;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2em;
+    letter-spacing: 2px;
+    font-family: "Oswald", "Segoe UI", Arial, sans-serif;
+    color: #CC0022;
+    text-shadow: 2px 2px 8px #ddd;
+}
+
+nav {
+    margin-top: 1em;
+}
+
+    nav button {
+        margin: 0 0.7em;
+        padding: 0.6em 1.5em;
+        background: #CC0022;
+        color: #ffffff;
+        border: none;
+        border-radius: 25px;
+        font-weight: bold;
+        font-size: 1em;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+    }
+
+        nav button:hover {
+            background: #fff;
+            color: #CC0022;
+        }
+
+main {
+    padding: 2em 1em;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    display: none;
+}
+
+    section.active {
+        display: block;
+    }
+
+input[type="text"],
+input[type="file"],
+input[type="password"],
+select {
+    padding: 0.6em;
+    margin-top: 0.5em;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    width: 100%;
+    font-size: 1em;
+    background: #f5f5f5;
+    color: #111;
+}
+
+.primary-btn {
+    background: #CC0022;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.6em 1.5em;
+    font-weight: bold;
+    font-size: 1em;
+    margin-top: 0.7em;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+    .primary-btn:hover {
+        background: #fff;
+        color: #CC0022;
+       
+    }
+
+
+.player-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+    .player-controls button {
+        background-color: #cc0022;
+        color: white;
+        border: none;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.75em;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+        .player-controls button:hover {
+            background-color: white;
+            color: #cc0022;
+            transform: translateY(-1px);
+        }
+
+
+footer {
+    text-align: center;
+    padding: 1.5em 0;
+    background: #f9f9f9;
+    color: #CC0022;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-top: 2px solid #CC0022;
+}
+
+#playerCards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(196px, 1fr)); /* Updated to match new card width */
+    gap: 1.5em;
+    justify-items: center;
+    margin-top: 2em;
+}
+
+.player-card {
+    background: #f9f9f9;
+    border: 2px solid #CC0022;
+    border-radius: 18px;
+    padding: 1.2em 1em;
+    width: clamp(160px, 20vw, 210px);
+    aspect-ratio: 2/3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.15s ease;
+    font-size: 0.9em;
+}
+
+    .player-card:hover {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+.player-card {
+    display: flex;
+    flex-direction: column;
+    padding: 0; /* Optional: so image touches the edges */
+    overflow: hidden; /* So image corners match card corners */
+}
+
+.player-image {
+    flex: 0 0 50%; /* Force half the card height */
+    width: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    border: none;
+    background: none;
+}
+
+
+
+.player-card h3 {
+    margin: 0.3em 0 0.6em 0;
+    font-size: 1.5em;
+    color: #fff; /* Changed from red to white to match number */
+    text-align: center;
+    font-weight: bold;
+    position: absolute;
+    bottom: 25px; /* Position names higher to stay within card boundaries */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-shadow: 1px 1px 3px rgba(204, 0, 34, 0.8); /* Added red shadow to match number */
+    z-index: 3; /* Above the headshot */
+}
+
+.player-card h4 {
+    margin: 0.3em 0 0.6em 0;
+    font-size: 1.5em;
+    color: #fff; /* White to match first name */
+    text-align: center;
+    font-weight: bold;
+    position: absolute;
+    bottom: 5px; /* Position last name higher to stay within card boundaries */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-shadow: 1px 1px 3px rgba(204, 0, 34, 0.8); /* Red shadow to match first name */
+    z-index: 3; /* Above the headshot */
+}
+
+.player-card p {
+    margin: 0.2em 0;
+    color: #111;
+    text-align: center;
+}
+
+.player-card {
+    position: relative;
+}
+
+.player-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: none;
+    color: white;
+    font-weight: 900;
+    font-size: 28px;
+    font-family: 'Arial Black', sans-serif;
+    z-index: 2;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+}
+
+
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+    background: #ffffff;
+    margin: 10% auto;
+    padding: 2em;
+    border: 2px solid #CC0022;
+    width: 320px;
+    border-radius: 14px;
+    color: #111;
+}
+
+.close {
+    color: #CC0022;
+    position: absolute;
+    right: 1em;
+    top: 1em;
+    font-size: 2em;
+    cursor: pointer;
+}
+
+    .close:hover {
+        color: #000;
+    }
+
+
+.logo-placeholder {
+    width: 1.5in;
+    height: 1.5in;
+    border: 2px dashed #CC0022;
+    position: fixed;
+    top: 10mm;
+    left: 10mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #CC0022;
+    z-index: 1000;
+    background-color: white;
+}
+
+
+#roster .player-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    /* allow admin buttons to be visible */
+    overflow: visible;
+    /* make sure there is enough vertical space for buttons */
+    width: 196px; /* Reduced from 280px by 30% for tighter cards */
+    height: 280px; /* Keep height the same for now */
+    min-height: 280px; /* Keep height the same for now */
+}
+
+/* image = full top half (no circle, no border) */
+#roster .player-image {
+    display: block;
+    width: 100%;
+    height: 100%; /* Fill entire card - no whitespace */
+    object-fit: cover;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    position: absolute;
+    top: 0; /* No top whitespace */
+}
+
+/* white number with shadow in the top-left */
+#roster .player-card .player-number {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 40px; /* Larger size for consistency */
+    text-shadow: 1px 1px 3px rgba(204, 0, 34, 0.8); /* Red shadow (#CC0022) instead of black */
+    z-index: 2;
+}
+
+/* keep admin buttons from being squished */
+#roster .admin-controls {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+#playerCards .player-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* ensures bottom content stays inside */
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    padding-bottom: 12px; /* space for buttons */
+    width: 196px; /* Reduced from 280px by 30% for tighter cards */
+    height: 280px; /* Keep height the same for now */
+    min-height: 280px; /* Keep height the same for now */
+    background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('canton_logo.png');
+    background-repeat: no-repeat;
+    background-position: center 50%; /* Center the logo better */
+    background-size: 300px 300px; /* Slightly smaller for better proportion */
+}
+
+/* image fills top half, corners match the card */
+#playerCards .player-image {
+    width: 100%;
+    height: 100%; /* Reduced from 120% to stay within card boundaries */
+    object-fit: cover;
+    border: 0;
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    position: absolute;
+    top: 0; /* Reset to 0 to show logo background */
+    z-index: 1; /* Ensure headshot is above the logo */
+}
+
+/* jersey number badge */
+#playerCards .player-number {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 40px; /* Larger size: 32px -> 40px */
+    text-shadow: 1px 1px 3px rgba(204, 0, 34, 0.8); /* Red shadow (#CC0022) instead of black */
+    z-index: 2;
+}
+
+#playerCards .player-controls {
+    margin-top: auto; /* push controls to the bottom inside the card */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#playerCards .controls-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+#playerCards .controls-row--top {
+    margin-bottom: 2px;
+}
+
+#playerCards .controls-row--bottom {
+    margin-top: 0;
+}
+
+#playerCards .admin-button,
+#playerCards .player-controls button {
+    padding: 6px 10px;
+    border-radius: 14px;
+    border: none;
+    background: #cc0022;
+    color: #fff;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1;
+}
+
+    #playerCards .admin-button:hover,
+    #playerCards .player-controls button:hover {
+        filter: brightness(0.95);
+    }
+
+
+
+
+/* Progress Bar Styles */
+.progress-container {
+  margin: 15px 0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background-color: #f0f0f0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #45a049);
+  width: 0%;
+  transition: width 0.3s ease;
+  border-radius: 10px;
+}
+
+#progressText {
+  text-align: center;
+  margin-top: 8px;
+  font-weight: bold;
+  color: #333;
+}
+
+#currentPlayer {
+  text-align: center;
+  margin-top: 10px;
+  font-style: italic;
+  color: #666;
+  min-height: 20px;
+}
+
+/* Blank placeholder cards with full-color logo */
+.blank-card {
+    background: url('canton_logo.png') !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: 350px 350px !important;
+    border: 2px solid #CC0022;
+    opacity: 0.8;
+}
+
+.blank-card:hover {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.blank-logo {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#playerCards .player-card::after {
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px; 
+    height: 200px;
+    background-image: url('canton_logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.08; /* semi-transparent watermark */
+    pointer-events: none;
+}
+
+/* Grid (optional) */
+#playerCards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+/* Core card */
+.player-card {
+    position: relative;
+    background: #0b0d10;
+    border: 3px solid #CC0022;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.18);
+    overflow: hidden;
+    /* near-square like the poster */
+    aspect-ratio: 1 / 1.15;
+}
+
+    /* Number badge */
+    .player-card .pc-number {
+        position: absolute;
+        top: 6px;
+        left: 8px;
+        z-index: 3;
+        color: #fff;
+        font-weight: 900;
+        font-size: 28px;
+        line-height: 1;
+        text-shadow: 0 2px 4px rgba(0,0,0,.7);
+        letter-spacing: .5px;
+    }
+
+    /* Photo wrapper (space for bottom name bar) */
+    .player-card .pc-photo {
+        position: absolute;
+        inset: 8px 8px 48px 8px; /* leave room at bottom for name */
+        border-radius: 10px;
+        overflow: hidden;
+        background: #121418;
+    }
+
+        /* Watermark over image to emulatebehind */
+        .player-card .pc-photo::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--pc-watermark) center / 70% no-repeat;
+            opacity: .14; /* faint */
+            mix-blend-mode: multiply; /* subtle integration with image */
+            pointer-events: none;
+            z-index: 1; /* over the img but still subtle */
+        }
+
+    /* Image */
+    .player-card .pc-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        display: block;
+    }
+
+    /* Name bar at bottom */
+    .player-card .pc-name {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 46px;
+        padding: 0 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 18px;
+        color: #fff;
+        letter-spacing: .3px;
+        text-shadow: 0 2px 3px rgba(0,0,0,.65);
+        /* light poster fade */
+        background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,.0) 75%);
+        z-index: 2;
+    }
+
+    /* Admin controls stay outside/under the card */
+    .player-card .player-controls {
+        position: static;
+        display: flex;
+        gap: 8px;
+        padding: 8px 6px 0;
+        justify-content: center;
+    }
+
+        .player-card .player-controls button {
+            border-radius: 999px;
+            padding: 6px 10px;
+        }
+
+/* Wrapper ensures controls sit below the card */
+.player-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Number badge with red shadow */
+.player-card .pc-number {
+    position: absolute;
+    top: 6px;
+    left: 8px;
+    z-index: 3;
+    color: #fff;
+    font-weight: 900;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: .5px;
+    text-shadow: 2px 2px 0 #CC0022, -2px -2px 0 #CC0022, 2px -2px 0 #CC0022, -2px 2px 0 #CC0022, 0 0 6px #000; /* black glow for extra pop */
+}
+
+/* Controls below */
+.player-controls {
+    margin-top: 6px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+}

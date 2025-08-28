@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeamRosterPro</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  </head>
+  <body>
+      <header>
+          <div class="logo-title">
+              <img src="OriginalLogoImage.png"
+                   alt="TeamRosterPro Logo"
+                   class="logo" />
+              <h1>TeamRosterPro</h1>
+          </div>
+          <nav>
+              <h1>Canton High Football Team</h1>
+          </nav>
+      </header>
+
+      <main>
+          <section id="roster" class="active">
+              <h2>Team Roster</h2>
+
+              <!-- Login/Logout Button -->
+              <button id="loginBtn" class="primary-btn">Admin Login</button>
+              <button id="logoutBtn" class="primary-btn" style="display: none">
+                  Logout
+              </button>
+
+              <!-- Login Modal -->
+              <div id="loginModal" class="modal">
+                  <div class="modal-content">
+                      <span class="close" id="closeLoginModalBtn">&times;</span>
+                      <h3>Admin Login</h3>
+                      <form id="loginForm">
+                          <label>
+                              Password:<br />
+                              <input type="password" id="adminPassword" required />
+                          </label>
+                          <br /><br />
+                          <button class="primary-btn" type="submit">Login</button>
+                      </form>
+                      <div id="loginError" style="color: red; margin-top: 1em"></div>
+                  </div>
+              </div>
+
+              <!-- Admin Controls Start -->
+              <div id="adminControls" style="display: none">
+                  <!-- Add Player Button -->
+                  <button id="addPlayerBtn" class="primary-btn">Add Player</button>
+
+                  <!-- Modal Popup for Adding Player -->
+                  <div id="addPlayerModal" class="modal">
+                      <div class="modal-content">
+                          <span class="close" id="closeModalBtn">&times;</span>
+                          <h3>Add Player</h3>
+                          <form id="addPlayerForm">
+                              <label>
+                                  Number:<br />
+                                  <input type="text" id="playerNumber" />
+                              </label>
+                              <br /><br />
+                              <label>
+                                  Name:<br />
+                                  <input type="text"
+                                         id="playerName"
+                                         required
+                                         placeholder="First Name"
+                                         style="width: 48%; display: inline-block" />
+                                  <input type="text"
+                                         id="playerLastName"
+                                         required
+                                         placeholder="Last Name"
+                                         style="width: 48%; display: inline-block; margin-left: 2%" />
+                              </label>
+                              <br /><br />
+                              <label>
+                                  Grade:<br />
+                                  <input type="text" id="playerGrade" />
+                              </label>
+                              <br /><br />
+                              <label>
+                                  Position:<br />
+                                  <input type="text" id="playerPosition" />
+                              </label>
+                              <br /><br />
+                              <label>
+                                  Weight (lbs):<br />
+                                  <input type="text" id="playerWeight" />
+                              </label>
+                              <br /><br />
+                              <label>
+                                  Photo (Will be processed into professional headshot):<br />
+                                  <input type="file" id="playerImage" accept="image/*" />
+                                  <div id="imagePreview" style="margin-top: 10px; display: none;">
+                                    <img id="previewImg" style="max-width: 200px; max-height: 200px; border: 1px solid #ccc;" />
+                                    <br />
+                                    <small style="color: #666;">Preview of processed headshot</small>
+                                  </div>
+                                  <small style="color: #666; font-style: italic;">Upload any photo - our AI will automatically crop it to a professional headshot and remove backgrounds</small>
+                              </label>
+                              <br /><br />
+                              <label>
+                                  Division:<br />
+                                  <select id="playerDivision" required>
+                                      <option value="">-- Select Division --</option>
+                                      <option value="Freshman">Freshman</option>
+                                      <option value="JV">JV (Junior Varsity)</option>
+                                      <option value="Varsity">Varsity</option>
+                                  </select>
+                              </label>
+                              <br /><br />
+                              <button type="submit">Add Player</button>
+                          </form>
+                      </div>
+                  </div>
+
+                  <!-- CSV Upload Section -->
+                  <h3>Upload Roster (.csv)</h3>
+                  <div class="form-group">
+                    <label for="csvFile">Upload CSV File:</label>
+                    <input type="file" id="csvFile" accept=".csv" />
+                    <button class="primary-btn" onclick="handleCSVUpload()">
+                      Upload CSV
+                    </button>
+                    <small>Upload a CSV file with player data. Images will be automatically processed into professional headshots.</small>
+                  </div>
+                  
+                  <!-- Progress Bar Section -->
+                  <div id="uploadProgress" style="display: none; margin-top: 20px;">
+                    <h4>Processing Players...</h4>
+                    <div class="progress-container">
+                      <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                      </div>
+                      <div id="progressText">0% (0 / 0 players processed)</div>
+                    </div>
+                    <div id="currentPlayer">Ready to start...</div>
+                  </div>
+              </div>
+              <!-- Admin Controls End -->
+
+              <h3>Sort Players</h3>
+              <select id="sortField" onchange="sortPlayers()">
+                  <option value="">-- Select Field --</option>
+                  <option value="name">First Name</option>
+                  <option value="lastName">Last Name</option>
+                  <option value="grade">Grade</option>
+                  <option value="number">Number</option>
+              </select>
+              <select id="sortOrder" onchange="sortPlayers()">
+                  <option value="asc">Ascending</option>
+                  <option value="desc">Descending</option>
+              </select>
+              <!-- PDF Buttons (admin-only) -->
+              <div id="pdfBtns" style="display: none">
+                  <button class="primary-btn" onclick="generateRosterPDF()">Preview/Print Roster PDF</button>
+                  <button class="primary-btn" onclick="downloadLeagueRoster()">
+                      Download League Roster PDF
+                  </button>
+              </div>
+
+              <div id="pdfContent">
+                  <div style="
+              display: flex;
+              align-items: center;
+              gap: 1.5em;
+              margin-bottom: 1em;
+            ">
+                      <!-- Filter by Division Dropdown (move here) -->
+                      <div>
+                          <label for="divisionFilter"
+                                 style="font-weight: bold; color: #CC0022; margin-right: 0.5em">Filter by Division</label>
+                          <select id="divisionFilter" onchange="filterByDivision()">
+                              <option value="">All Divisions</option>
+                              <option value="Freshman">Freshman</option>
+                              <option value="JV">JV (Junior Varsity)</option>
+                              <option value="Varsity">Varsity</option>
+                          </select>
+                      </div>
+                      <!--<h2 id="pdfTitle" style="margin: 0">Canton High Football Team</h2>-->
+                  </div>
+                  <div id="playerCards"></div>
+              </div>
+          </section>
+
+          <section id="schedule">
+              <h2>Upcoming Games</h2>
+              <ul>
+                  <li>April 30 - vs. River High</li>
+                  <li>May 6 - vs. East Valley</li>
+              </ul>
+          </section>
+
+          <section id="stats">
+              <h2>Team Stats</h2>
+              <p>Wins: <span id="wins">0</span></p>
+              <p>Losses: <span id="losses">0</span></p>
+          </section>
+      </main>
+
+      <footer>
+          <p>&copy; 2025 TeamRosterPro</p>
+      </footer>
+
+
+      <!-- html2canvas -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+      <!-- jsPDF -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+      <script src="script.js"></script>
+      <div id="printContainer" style="display: none;"></div>
+  </body>
+</html>
